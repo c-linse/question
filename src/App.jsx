@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import IdentityScreen from './screens/IdentityScreen'
+import VerifyScreen from './screens/VerifyScreen'
 import DateScreen from './screens/DateScreen'
 import SuccessScreen from './screens/SuccessScreen'
 
@@ -34,8 +35,9 @@ export default function App() {
     <div className="app">
       <HeartsBackground />
       {screen === 1 && <IdentityScreen onYes={() => setScreen(2)} />}
-      {screen === 2 && <DateScreen onYes={() => setScreen(3)} />}
-      {screen === 3 && <SuccessScreen />}
+      {screen === 2 && <VerifyScreen onYes={() => setScreen(3)} />}
+      {screen === 3 && <DateScreen onYes={() => setScreen(4)} />}
+      {screen === 4 && <SuccessScreen />}
     </div>
   )
 }

@@ -157,6 +157,68 @@
   80%       { transform: translateX(4px); }
 }
 
+/* Trait list (VerifyScreen) */
+.trait-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trait-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--purple-light);
+  border-radius: 12px;
+  padding: 10px 16px;
+  animation: fadeInUp 0.4s ease both;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.trait-row:hover {
+  background: #e9d5ff;
+}
+
+.trait-row:active {
+  transform: scale(0.98);
+}
+
+.trait-row--checked {
+  background: #d8b4fe;
+}
+
+.trait-icon {
+  font-size: 1.3rem;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.trait-text {
+  flex: 1;
+}
+
+.trait-check {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.verify-hint {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: -8px 0;
+}
+
 /* Date details card */
 .date-details {
   width: 100%;
