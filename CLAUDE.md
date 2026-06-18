@@ -2,10 +2,48 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Status
+## Project Overview
 
-This is a new, empty project. The only existing file is an IntelliJ IDEA workspace configuration (`.idea/`). No language, framework, build system, or source code has been added yet.
+A romantic date-invitation webapp built for Meli. It walks through three screens in sequence:
 
-When code is added, update this file with:
-- Build, lint, and test commands
-- High-level architecture overview
+1. **IdentityScreen** — "Are you Meli?" — only the Yes button is enabled.
+2. **DateScreen** — "Would you like to go on another date with me?" — the No button escapes the cursor with a bouncy CSS transition; cursor-following eyes track mouse/touch movement.
+3. **SuccessScreen** — Shows the planned date details (L'Osteria, Biel/Bienne, Saturday 17:30).
+
+A floating hearts animation plays in the background across all screens.
+
+## Stack
+
+- **React 18** (JSX, hooks)
+- **Vite 5** (dev server, build)
+- **gh-pages** (deployment to GitHub Pages at `/question/`)
+- No TypeScript, no CSS preprocessor, no test framework
+
+## Commands
+
+```bash
+npm run dev       # start Vite dev server (HMR)
+npm run build     # production build → dist/
+npm run preview   # preview the production build locally
+npm run deploy    # build + push dist/ to gh-pages branch
+```
+
+## Architecture
+
+```
+src/
+  main.jsx              # React entry point
+  App.jsx               # Root: screen state (1→2→3) + HeartsBackground
+  App.css               # Global styles + animations
+  index.css             # CSS reset / base
+  screens/
+    IdentityScreen.jsx  # Screen 1: identity confirmation
+    DateScreen.jsx      # Screen 2: date question, escaping No button, cursor eyes
+    SuccessScreen.jsx   # Screen 3: date details reveal
+```
+
+State is minimal — a single `screen` integer in `App.jsx` drives which screen renders. No routing library is used.
+
+## Deployment
+
+Deployed to GitHub Pages. The Vite `base` is set to `/question/`. The `predeploy` script disables GPG signing to allow the gh-pages commit to succeed in CI.
