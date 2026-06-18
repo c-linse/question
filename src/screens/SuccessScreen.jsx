@@ -8,19 +8,19 @@ export default function SuccessScreen() {
       <div className="date-details">
         <div className="date-detail-row">
           <span className="date-detail-icon">📅</span>
-          <span>[Day, Date]</span>
+          <span>Saturday evening</span>
         </div>
         <div className="date-detail-row">
           <span className="date-detail-icon">📍</span>
-          <span>[Location]</span>
+          <span>Biel/Bienne, L'Osteria</span>
         </div>
         <div className="date-detail-row">
           <span className="date-detail-icon">🕖</span>
-          <span>[Time]</span>
+          <span>17:30</span>
         </div>
         <div className="date-detail-row">
           <span className="date-detail-icon">🌹</span>
-          <span>[Activity]</span>
+          <span>Pizza + walk through Biel</span>
         </div>
       </div>
 
