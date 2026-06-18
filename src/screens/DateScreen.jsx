@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 
 function Eyes() {
   const eye1Ref = useRef(null)
@@ -44,10 +44,36 @@ function Eyes() {
   )
 }
 
+const YES_LABELS = [
+  'Yes! 💖',
+  'Yes please! 💖',
+  'JUST SAY YES 💖',
+  'FOR THE LOVE OF 💖',
+]
+
 export default function DateScreen({ onYes }) {
   const noRef = useRef(null)
+  const [escapeCount, setEscapeCount] = useState(0)
+
+  const surrendered = escapeCount >= 10
+
+  useEffect(() => {
+    const btn = noRef.current
+    if (!btn || !surrendered) return
+    btn.style.position = ''
+    btn.style.left = ''
+    btn.style.top = ''
+    btn.style.zIndex = ''
+    btn.style.transition = ''
+  }, [surrendered])
+
+  const yesLabel = YES_LABELS[Math.min(Math.floor(escapeCount / 3), YES_LABELS.length - 1)]
+  const yesScale = 1 + Math.min(escapeCount * 0.03, 0.15)
 
   const escape = () => {
+    if (surrendered) return
+    setEscapeCount(c => c + 1)
+
     const btn = noRef.current
     if (!btn) return
     const pad = 16
@@ -63,7 +89,6 @@ export default function DateScreen({ onYes }) {
     }
 
     if (btn.style.position !== 'fixed') {
-      // Pin it in place first so the slide transition starts from the current spot
       const rect = btn.getBoundingClientRect()
       btn.style.position = 'fixed'
       btn.style.left = `${rect.left}px`
@@ -82,18 +107,22 @@ export default function DateScreen({ onYes }) {
       <Eyes />
       <h1 className="card-title">Would you like to go on another date with me?</h1>
       <div className="btn-row">
-        <button className="btn btn-yes" onClick={onYes}>
-          Yes! 💖
+        <button
+          className="btn btn-yes"
+          onClick={onYes}
+          style={{ transform: `scale(${yesScale})` }}
+        >
+          {yesLabel}
         </button>
         <button
           ref={noRef}
-          className="btn btn-no-escape"
-          onMouseEnter={escape}
-          onTouchStart={escape}
-          onClick={escape}
-          aria-label="No (if you can catch it)"
+          className={`btn ${surrendered ? 'btn-no-surrender' : 'btn-no-escape'}`}
+          onMouseEnter={surrendered ? undefined : escape}
+          onTouchStart={surrendered ? undefined : escape}
+          onClick={surrendered ? onYes : escape}
+          aria-label={surrendered ? 'Okay fine, yes' : 'No (if you can catch it)'}
         >
-          No
+          {surrendered ? '...okay fine 😒' : 'No'}
         </button>
       </div>
     </div>
