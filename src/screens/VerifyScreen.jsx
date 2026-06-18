@@ -3,9 +3,9 @@ import { useState } from 'react'
 const TRAITS = [
   { icon: '🔬', text: "You are a scientist who stares at things most people can't even see" },
   { icon: '🔧', text: 'You casually repair equipment that costs more than a car' },
-  { icon: '🗣️', text: 'You speak 3 languages (and counting?)' },
+  { icon: '🗣️', text: 'You speak 3 languages' },
   { icon: '🇦🇷', text: 'You are proudly Argentinian' },
-  { icon: '✨', text: 'You are beautiful' },
+
 ]
 
 export default function VerifyScreen({ onYes }) {
