@@ -1,4 +1,48 @@
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
+
+function Eyes() {
+  const eye1Ref = useRef(null)
+  const eye2Ref = useRef(null)
+
+  useEffect(() => {
+    const moveEyes = (clientX, clientY) => {
+      [eye1Ref, eye2Ref].forEach(ref => {
+        if (!ref.current) return
+        const rect = ref.current.getBoundingClientRect()
+        const cx = rect.left + rect.width / 2
+        const cy = rect.top + rect.height / 2
+        const angle = Math.atan2(clientY - cy, clientX - cx)
+        const dist = rect.width * 0.22
+        const pupil = ref.current.querySelector('.pupil')
+        pupil.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px)`
+      })
+    }
+
+    const onMouseMove = (e) => moveEyes(e.clientX, e.clientY)
+    const onTouchMove = (e) => {
+      const t = e.touches[0]
+      moveEyes(t.clientX, t.clientY)
+    }
+
+    window.addEventListener('mousemove', onMouseMove)
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('touchmove', onTouchMove)
+    }
+  }, [])
+
+  return (
+    <div className="eyes">
+      <div className="eye" ref={eye1Ref}>
+        <div className="pupil" />
+      </div>
+      <div className="eye" ref={eye2Ref}>
+        <div className="pupil" />
+      </div>
+    </div>
+  )
+}
 
 export default function DateScreen({ onYes }) {
   const noRef = useRef(null)
@@ -20,7 +64,7 @@ export default function DateScreen({ onYes }) {
 
   return (
     <div className="card">
-      <span className="card-emoji">🥺</span>
+      <Eyes />
       <h1 className="card-title">Would you like to go on another date with me?</h1>
       <div className="btn-row">
         <button className="btn btn-yes" onClick={onYes}>

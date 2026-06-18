@@ -162,3 +162,43 @@
   color: var(--text-muted);
   margin-top: 4px;
 }
+
+/* Eyes */
+.eyes {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+}
+
+.eye {
+  width: 68px;
+  height: 68px;
+  background: #fff;
+  border: 3px solid var(--purple);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(192, 132, 252, 0.2);
+}
+
+.pupil {
+  width: 28px;
+  height: 28px;
+  background: var(--text);
+  border-radius: 50%;
+  transition: transform 0.08s ease-out;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.pupil::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border-radius: 50%;
+  top: 5px;
+  left: 5px;
+}
