@@ -57,7 +57,7 @@ function Countdown() {
   )
 }
 
-// Bib number = days between our first date and this one
+// Bib number = days between our first pizza and this date
 const BIB_NUMBER = Math.round((NEXT_DATE.start - FIRST_DATE) / 86400000)
 
 export default function SuccessScreen() {
@@ -92,7 +92,7 @@ export default function SuccessScreen() {
           </div>
           <div className="date-detail-row">
             <span className="date-detail-icon">💜</span>
-            <span>Bib no. {BIB_NUMBER} = days since our first date</span>
+            <span>Bib no. {BIB_NUMBER} = days since our first pizza</span>
           </div>
         </div>
       </div>

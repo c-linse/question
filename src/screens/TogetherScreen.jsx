@@ -22,7 +22,7 @@ export default function TogetherScreen({ onNext }) {
     <div className="card">
       <span className="card-emoji">⏳</span>
       <h1 className="card-title">Look how far we've come</h1>
-      <p className="card-subtitle">Time since our first date, one Saturday in Biel:</p>
+      <p className="card-subtitle">Time since our first pizza, one Saturday in Biel:</p>
 
       <div className="counter" role="timer" aria-live="off">
         {units.map(([label, value]) => (
