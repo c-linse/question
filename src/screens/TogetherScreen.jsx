@@ -4,7 +4,7 @@ import { FIRST_DATE } from '../dateConfig'
 const MOMENTS = [
   { icon: '🍕', when: '20 June', text: 'First wonderful pizza' },
   { icon: '💜', when: 'Since then', text: 'You, me, us' },
-  { icon: '🏁', when: '12 December', text: 'Exactly 25 weeks later: back where it started' },
+  { icon: '🏁', when: '12 December', text: 'Exactly 25 weeks later: our next pizza' },
 ]
 
 export default function TogetherScreen({ onNext }) {

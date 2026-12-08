@@ -5,8 +5,8 @@ export const NEXT_DATE = {
   start: new Date('2026-12-12T20:00:00+01:00'),
   dayLabel: 'Saturday, 12 December',
   time: '20:00',
-  place: "L'Osteria, Biel/Bienne",
-  placeHint: '5 min walk from the main station',
+  place: 'Pizzeria Pulverturm, Biel/Bienne',
+  placeHint: 'Asylstrasse',
   plan: 'Pizza + a walk through Biel, just like last time',
 }
 
