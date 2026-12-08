@@ -2,7 +2,7 @@ import useNow, { splitDuration } from '../hooks/useNow'
 import { FIRST_DATE } from '../dateConfig'
 
 const MOMENTS = [
-  { icon: '🍕', when: '20 June', text: 'First date, first wonderful pizza' },
+  { icon: '🍕', when: '20 June', text: 'First wonderful pizza' },
   { icon: '💜', when: 'Since then', text: 'You, me, us' },
   { icon: '🏁', when: '12 December', text: 'Exactly 25 weeks later: back where it started' },
 ]
