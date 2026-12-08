@@ -72,7 +72,7 @@ export default function SuccessScreen() {
         <span className="bib-number">{BIB_NUMBER}</span>
         <div className="date-details">
           <div className="date-detail-row">
-            <span className="date-detail-icon">📅</span>
+            <span className="date-detail-icon">🗓️</span>
             <span>{NEXT_DATE.dayLabel}</span>
           </div>
           <div className="date-detail-row">
