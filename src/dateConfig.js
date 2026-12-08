@@ -5,9 +5,9 @@ export const NEXT_DATE = {
   start: new Date('2026-12-12T20:00:00+01:00'),
   dayLabel: 'Saturday, 12 December',
   time: '20:00',
-  place: 'Pizzeria Pulverturm, Biel/Bienne',
+  place: 'Pizzeria Pulverturm, Aarau',
   placeHint: 'Asylstrasse',
-  plan: 'Pizza + a walk through Biel, just like last time',
+  plan: 'Pizza + a walk through Aarau, just like last time in Biel',
 }
 
 export const SIGNATURE = '— Christoph 💜'
