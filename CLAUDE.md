@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A romantic date-invitation webapp built for Meli. It walks through four screens in sequence:
 
 1. **IdentityScreen** — "Are you still my Meli?" — only the Yes button is enabled.
+2. **TogetherScreen** — live counter since the first date (20 June 2026) + small timeline.
 3. **DateScreen** — "Meet me at the finish line?" (after the competition) — the No button escapes the cursor with a bouncy CSS transition; cursor-following eyes track mouse/touch movement.
 4. **SuccessScreen** — race-bib ticket with the date details from `src/dateConfig.js` + countdown.
 
