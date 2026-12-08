@@ -45,9 +45,9 @@ function Eyes() {
 }
 
 const YES_LABELS = [
-  'Yes! 💖',
-  'Yes please! 💖',
-  'JUST SAY YES 💖',
+  'Yes! 🏁',
+  'Of course! 💖',
+  'JUST SAY YES 🏅',
   'FOR THE LOVE OF 💖',
 ]
 
@@ -105,7 +105,11 @@ export default function DateScreen({ onYes }) {
   return (
     <div className="card">
       <Eyes />
-      <h1 className="card-title">Would you like to go on another date with me?</h1>
+      <h1 className="card-title">Meet me at the finish line?</h1>
+      <p className="card-subtitle">
+        This Saturday I have my competition. Whatever the result, the best part
+        of my day will be seeing you afterwards 🏅
+      </p>
       <div className="btn-row">
         <button
           className="btn btn-yes"

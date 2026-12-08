@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import './App.css'
 import IdentityScreen from './screens/IdentityScreen'
-import VerifyScreen from './screens/VerifyScreen'
+import TogetherScreen from './screens/TogetherScreen'
 import DateScreen from './screens/DateScreen'
 import SuccessScreen from './screens/SuccessScreen'
 
-const HEARTS = ['💗', '💜', '💖', '🌸', '✨', '💕']
+const HEARTS = ['💗', '🏅', '💜', '🏁', '💖', '✨', '🌸', '🏆']
 
 function HeartsBackground() {
   return (
@@ -34,8 +34,9 @@ export default function App() {
   return (
     <div className="app">
       <HeartsBackground />
+      <div className={`finish-line${screen >= 3 ? ' finish-line--visible' : ''}`} aria-hidden="true" />
       {screen === 1 && <IdentityScreen onYes={() => setScreen(2)} />}
-      {screen === 2 && <VerifyScreen onYes={() => setScreen(3)} />}
+      {screen === 2 && <TogetherScreen onNext={() => setScreen(3)} />}
       {screen === 3 && <DateScreen onYes={() => setScreen(4)} />}
       {screen === 4 && <SuccessScreen />}
     </div>
