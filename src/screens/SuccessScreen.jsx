@@ -76,7 +76,7 @@ export default function SuccessScreen() {
             <span>{NEXT_DATE.dayLabel}</span>
           </div>
           <div className="date-detail-row">
-            <span className="date-detail-icon">🕠</span>
+            <span className="date-detail-icon">🕗</span>
             <span>{NEXT_DATE.time}</span>
           </div>
           <div className="date-detail-row">
