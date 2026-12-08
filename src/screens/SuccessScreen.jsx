@@ -81,10 +81,10 @@ export default function SuccessScreen() {
           </div>
           <div className="date-detail-row">
             <span className="date-detail-icon">📍</span>
-            <span>
+            <a className="date-detail-link" href={NEXT_DATE.mapsUrl} target="_blank" rel="noopener noreferrer">
               {NEXT_DATE.place}
-              <span className="date-detail-hint">{NEXT_DATE.placeHint}</span>
-            </span>
+              <span className="date-detail-hint">{NEXT_DATE.placeHint} · Open in Maps ↗</span>
+            </a>
           </div>
           <div className="date-detail-row">
             <span className="date-detail-icon">🍕</span>

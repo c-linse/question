@@ -7,6 +7,7 @@ export const NEXT_DATE = {
   time: '20:00',
   place: 'Pizzeria Pulverturm, Aarau',
   placeHint: 'Asylstrasse 1',
+  mapsUrl: 'https://maps.app.goo.gl/k3KhMqK5NhAZLt7U6?g_st=ic',
   plan: 'Pizza + a walk through Aarau, just like last time in Biel',
 }
 

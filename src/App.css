@@ -417,3 +417,14 @@
   .card-title { font-size: 1.7rem; }
   .counter-value { font-size: 1.4rem; }
 }
+
+.date-detail-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--purple);
+  text-underline-offset: 3px;
+}
+
+.date-detail-link .date-detail-hint {
+  color: var(--purple-dark);
+}
