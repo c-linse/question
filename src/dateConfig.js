@@ -6,7 +6,7 @@ export const NEXT_DATE = {
   dayLabel: 'Saturday, 12 December',
   time: '20:00',
   place: 'Pizzeria Pulverturm, Aarau',
-  placeHint: 'Asylstrasse',
+  placeHint: 'Asylstrasse 1',
   plan: 'Pizza + a walk through Aarau, just like last time in Biel',
 }
 
